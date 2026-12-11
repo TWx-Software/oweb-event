@@ -1,0 +1,13 @@
+/vendor/
+/.phpunit.cache/
+/.phpunit.result.cache
+/.phpcs-cache
+/build/
+/node_modules/
+/testing/wordpress/.env
+/testing/wordpress/.downloads/
+/opencode.json
+*.log
+.DS_Store
+/.env.*
+!/.env.example

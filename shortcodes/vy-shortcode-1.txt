@@ -1,0 +1,35 @@
+[oweb-form \
+x_optigem_client=99 \
+type="dynamic" \
+id="generic" \
+project_number=100 \
+submit_button_text="Anmelden" \
+line1="Angaben Teilnehmer:in" \
+participant="" \
+r_personaltitle="s-box:Anrede/Herr/Frau" \
+professionaltitle="s-text:Titel (Dr. etc.):/Hier den Titel eintragen ..." \
+separator1="" \
+r_firstname="" \
+r_lastname="" \
+r_street="" \
+r_postalcode="" \
+r_city="" \
+country="" \
+r_emailprivate="" \
+separator3="" \
+r_custom1="s-text:Gemeinde oder Werk/Bitte hier eintragen ..." \
+separator10="" \
+pricecategory="s-box:TN-Gebühr/CCD 25=Tagungsticket 179 €" \
+line4="Sonstiges" \
+custom2="s-text:Notizen/Bitte hier eintragen ..." \
+custom_field_block="" \
+line3="Rechnungsadresse (falls abweichend)" \
+g_firstname="" \
+g_lastname="" \
+g_nameaffix="Institution/Einrichtung" \
+g_street="" \
+g_postalcode="" \
+g_city="" \
+g_country="" \
+g_emailbusiness="E-Mail" \
+]CCD Konferenz 2025 Würzburg[/oweb-form]

@@ -1,0 +1,157 @@
+/* TWx Form Creator - builder layout */
+
+#oweb-builder-toolbar {
+    margin: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#oweb-builder-rows {
+    margin: 12px 0;
+}
+
+.oweb-builder-row {
+    border: 1px solid #c3c4c7;
+    background: #fff;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    max-width: 820px;
+}
+
+.oweb-row-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: #f0f0f1;
+    border-bottom: 1px solid #c3c4c7;
+    border-radius: 4px 4px 0 0;
+}
+
+.oweb-row-kind {
+    font-weight: 600;
+}
+
+.oweb-row-actions button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 2px 6px;
+    color: #2271b1;
+}
+
+.oweb-row-actions button:hover {
+    background: #dcdcde;
+    border-radius: 3px;
+}
+
+.oweb-row-actions .oweb-remove {
+    color: #b32d2e;
+}
+
+.oweb-row-actions .oweb-add-above,
+.oweb-row-actions .oweb-add-below {
+    color: #0a7d33;
+}
+
+.oweb-row-body {
+    padding: 10px;
+}
+
+.oweb-builder-label {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 12px 8px 0;
+    font-size: 12px;
+    color: #50575e;
+    vertical-align: top;
+}
+
+.oweb-builder-label input[type="text"],
+.oweb-builder-label input[type="url"],
+.oweb-builder-label select,
+.oweb-builder-label textarea {
+    min-width: 220px;
+}
+
+.oweb-builder-label input[type="checkbox"] {
+    margin-top: 6px;
+}
+
+.oweb-builder-label textarea {
+    font-family: monospace;
+    min-width: 320px;
+}
+
+.oweb-row-flags {
+    display: inline-block;
+    margin-right: 12px;
+}
+
+.oweb-row-flags .oweb-builder-label {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 0;
+    margin-right: 12px;
+}
+
+.oweb-row-flags .oweb-builder-label input[type="checkbox"] {
+    margin-top: 0;
+}
+
+/* Conditionally shown inputs are hidden until the row state requires them. */
+.oweb-builder-row[data-kind="field"] .oweb-builder-label[data-for="title"],
+.oweb-builder-row[data-kind="field"] .oweb-builder-label[data-for="type"],
+.oweb-builder-row[data-kind="field"] .oweb-builder-label[data-for="options"],
+.oweb-builder-row[data-kind="field"] .oweb-builder-label[data-for="link"],
+.oweb-builder-row[data-kind="field"] .oweb-builder-label[data-for="text"],
+.oweb-builder-row[data-kind="field"] .oweb-builder-label[data-for="fixed_value"],
+.oweb-builder-row[data-kind="field"] .oweb-builder-label[data-for="legal_guardian_group"] {
+    display: none;
+}
+
+.oweb-builder-row[data-kind="field"].show-box .oweb-builder-label[data-for="title"],
+.oweb-builder-row[data-kind="field"].show-box .oweb-builder-label[data-for="options"] {
+    display: inline-flex;
+}
+
+.oweb-builder-row[data-kind="field"].show-text .oweb-builder-label[data-for="title"],
+.oweb-builder-row[data-kind="field"].show-text .oweb-builder-label[data-for="type"] {
+    display: inline-flex;
+}
+
+.oweb-builder-row[data-kind="field"].show-atb .oweb-builder-label[data-for="link"] {
+    display: inline-flex;
+}
+
+.oweb-builder-row[data-kind="field"].show-atb-accepted .oweb-builder-label[data-for="text"] {
+    display: inline-flex;
+}
+
+.oweb-builder-row[data-kind="field"].show-fixed-value .oweb-builder-label[data-for="fixed_value"] {
+    display: inline-flex;
+}
+
+.oweb-builder-row[data-kind="field"].show-lg-group .oweb-builder-label[data-for="legal_guardian_group"] {
+    display: inline-flex;
+}
+
+/* project_number: single value or multi-project selection. */
+.oweb-builder-row[data-kind="project_number"] .oweb-builder-label[data-for="title"],
+.oweb-builder-row[data-kind="project_number"] .oweb-builder-label[data-for="projects"],
+.oweb-builder-row[data-kind="project_number"] .oweb-builder-label[data-for="value"] {
+    display: none;
+}
+
+.oweb-builder-row[data-kind="project_number"]:not(.show-multi) .oweb-builder-label[data-for="value"] {
+    display: inline-flex;
+}
+
+.oweb-builder-row[data-kind="project_number"].show-multi .oweb-builder-label[data-for="title"],
+.oweb-builder-row[data-kind="project_number"].show-multi .oweb-builder-label[data-for="projects"] {
+    display: inline-flex;
+}

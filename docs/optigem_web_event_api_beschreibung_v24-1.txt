@@ -1,0 +1,526 @@
+Canonical OPTIGEM source: https://optigem.com/ogdata/download/optigem_web/optigem_web_event_api_beschreibung_v24-1.pdf
+
+API für Eventanmeldungen in OPTIGEM WEB
+Voraussetzungen
+
+
+
+
+
+
+OPTIGEM WEB 24.1 oder neuer (ältere Versionen der API-Beschreibung können Sie auf Anfrage erhalten)
+Ihre OPTIGEM WEB Installation muss aus dem Internet erreichbar sein.
+Um eine reibungslose Kommunikation zwischen dem Formular auf Ihrer Webseite und OPTIGEM WEB zu
+ermöglichen, sollte OPTIGEM WEB mit dem Standardport (443, https) eingerichtet sein. Bei der
+Verwendung von anderen Ports kann es zu Problemen mit Firewalls etc. kommen.
+Auf Ihrer Webseite muss ein Formular erstellt werden, über das sich Teilnehmende für Ihre
+Veranstaltung(en) anmelden. Damit das Formular die Anmeldedaten an die Schnittstelle von OPTIGEM
+WEB übermitteln kann, ist eine Programmierung notwendig, die von Ihnen selbst vorgenommen oder
+über einen externen Dienstleister beauftragt werden muss.
+
+Der API Aufruf
+
+
+
+
+
+
+
+Der Endpunkt, an den Anmeldungen übertragen werden, ist unter /api/registrations erreichbar. Die
+vollständige URL könnte z.B. https://optigem.organisation.de/api/registrations lauten.
+Die Authentifizierung erfolgt über einen API-Key im Header x-api-key. Die API-Keys können in den
+Systemeinstellungen von OPTIGEM WEB verwaltet werden.
+Ebenfalls als Header muss der Mandant angegeben werden, z.B. x-optigem-client: 1.
+Die Anmeldedaten werden im JSON-Format im Body übertragen. Entsprechend muss die HTTP Methode
+POST verwendet werden. Je Request kann eine Anmeldung (ggf. mit mehreren Teilnehmenden)
+übertragen werden. Wie genau der Body aufgebaut sein muss, ist im folgenden Abschnitt beschrieben.
+Bei ungültigen Daten oder technischen Fehlern antwortet der API-Endpunkt mit 400 Bad Request bzw.
+500 Internal Server Error. In diesem Fall sollte dem Anmeldenden auf der Webseite unbedingt
+angezeigt werden, dass ein Fehler aufgetreten ist und die Anmeldung nicht übermittelt werden konnte.
+
+Format der Anmeldedaten (Body des Requests)
+Die Angabe der Projektnummer und mind. eines Teilnehmenden ist grundsätzlich erforderlich. Die einzelnen
+Datenfelder eines „participants“ sind dagegen jeweils optional. Die Vorgabe, welche Angaben verpflichtend sind,
+und eine ggf. notwendige Validierung der Daten erfolgt also über das Anmeldeformular auf der Webseite. Hier
+sind zunächst in tabellarischer Form die einzelnen Felder aufgelistet. Darauf folgt ein JSON Dokument, das die
+gesamte Struktur darstellt.
+Datenfeld
+projectNumber
+
+Datentyp
+number
+
+participants
+
+array
+
+Hinweise / Erläuterung
+Projektnummer des Events. Das Projekt muss in OPTIGEM angelegt
+sein, damit Anmeldungen übertragen werden können. Die
+Eventkonfiguration in OPTIGEM WEB kann dagegen auch nachträglich
+noch erfolgen, da diese erst relevant ist, wenn die Anmeldungen
+freigegeben werden.
+Liste der Teilnehmer. Je Teilnehmer enthält die Liste ein „participant“Objekt, dessen Felder in der folgenden Tabelle aufgeführt sind.
+
+Datenfelder von „participant“-Objekten
+Datenfeld
+referenceId
+
+Datentyp
+string, max. 50 Zeichen
+
+Hinweise / Erläuterung
+Optionaler Schlüssel, der innerhalb des Requests eindeutig
+sein muss. Kann verwendet werden, um auf einen anderen
+Teilnehmer als erziehungsberechigte Person zu verweisen
+
+optigemId
+
+number
+
+lastname
+firstname
+nameAffix
+gender
+personalTitle
+professionalTitle
+salutation
+dateOfBirth
+
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+number
+string, max. 30 Zeichen
+string, max. 50 Zeichen
+string, max. 80 Zeichen
+string
+
+street
+postalCode
+city
+country
+email
+
+string, max. 50 Zeichen
+string, max. 10 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 255 Zeichen
+
+emailPrivate
+emailBusiness
+phone
+
+string, max. 255 Zeichen
+string, max. 255 Zeichen
+string, max. 50 Zeichen
+
+phonePrivate
+phoneBusiness
+mobilePhonePrivate
+mobilePhoneBusiness
+nationality
+birthname
+birthplace
+hometown
+profession
+function
+denomination
+weddingDate
+
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 30 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 25 Zeichen
+string, ISO 8601
+
+baptismDate
+
+string, ISO 8601
+
+maritalStatus
+
+string, max. 20 Zeichen
+
+comment
+
+string
+
+subscribeToNewsletter
+
+boolean
+
+custom
+
+object
+
+legalGuardianReference string, max. 50 Zeichen
+legalGuardian
+
+object
+
+(s. „legalGuardianReference“).
+OPTIGEM Personennummer (wird nur für Suche der
+Person bei der Freigabe verwendet)
+Nachname
+Vorname
+Namenszusatz
+Geschlecht (0: Männlich, 1: Weiblich, 2: Neutral/Sonstiges)
+Anrede (Herr, Frau etc.)
+Titel (Dr. etc.)
+Briefanrede
+Geburtsdatum, formatiert nach ISO 8601. Beispiel: „202301-30“
+Straße und Hausnummer
+Postleitzahl
+Ort / Stadt
+Land
+Veraltet, wird behandelt wie „emailPrivate“, sofern
+„emailPrivate“ nicht angegeben ist
+Private E-Mail-Adresse
+Geschäftliche E-Mail-Adresse
+Veraltet, wird behandelt wie „phonePrivate“, sofern
+„phonePrivate“ nicht angegeben ist
+Private Telefonnummer
+Geschäftliche Telefonnummer
+Private Handynummer
+Geschäftliche Handynummer
+Nationalität
+Geburtsname
+Geburtsort
+Heimatort
+Beruf
+Funktion
+Konfession
+Hochzeitsdatum, formatiert nach ISO 8601. Beispiel:
+„2023-01-30“
+Taufdatum, formatiert nach ISO 8601. Beispiel: „2023-0130“
+Familienstand (ledig, verheiratet, geschieden, getrennt
+lebend, verwitwet etc.)
+Bemerkung (wird in der Projektzuordnung gespeichert,
+nicht im Personendatensatz)
+Legt fest, ob der Newsletter gemäß Eventkonfiguration
+abonniert werden soll?
+Werte für benutzerspezifische Datenfelder der
+Projektzuordnung (1-14). Die Daten werden in einem
+„custom“-Objekt angegeben, dessen Felder weiter unten
+in einer separaten Tabelle aufgeführt sind.
+Verweis auf „referenceId“ des Teilnehmers, der die
+erziehungsberechtigte Person dieses Teilnehmers ist.
+Kontaktdaten der erziehungsberechtigten Person, wenn
+diese selbst kein Teilnehmer ist. Die Daten werden in
+einem „legalGuardian“-Objekt angegeben, dessen Felder
+
+pricecategory
+
+string, max. 100 Zeichen
+
+weiter unten in einer separaten Tabelle aufgeführt sind.
+Bezeichnung oder Alias einer Preiskategorie aus der
+Eventkonfiguration. Optional, falls eine StandardPreiskategorie definiert ist.
+
+Datenfelder von „custom“-Objekten
+Datenfeld
+custom1
+custom2
+custom…
+custom14
+
+Datentyp
+string, max. 100 Zeichen
+string, max. 100 Zeichen
+string, max. 100 Zeichen
+string, max. 100 Zeichen
+
+Hinweise / Erläuterung
+Wert für das benutzerspezifische Datenfeld 1 der Projektzuordnung
+Wert für das benutzerspezifische Datenfeld 2 der Projektzuordnung
+Wert für das benutzerspezifische Datenfeld … der Projektzuordnung
+Wert für das benutzerspezifische Datenfeld 14 der Projektzuordnung
+
+Datenfelder von „legalGuardian“-Objekten
+Datenfeld
+optigemId
+
+Datentyp
+number
+
+lastname
+firstname
+nameAffix
+gender
+personalTitle
+professionalTitle
+salutation
+dateOfBirth
+
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+number
+string, max. 30 Zeichen
+string, max. 50 Zeichen
+string, max. 80 Zeichen
+string
+
+street
+postalCode
+city
+country
+email
+
+string, max. 50 Zeichen
+string, max. 10 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 255 Zeichen
+
+emailPrivate
+emailBusiness
+phone
+
+string, max. 255 Zeichen
+string, max. 255 Zeichen
+string, max. 50 Zeichen
+
+phonePrivate
+phoneBusiness
+mobilePhonePrivate
+mobilePhoneBusiness
+nationality
+birthname
+birthplace
+hometown
+profession
+function
+denomination
+weddingDate
+
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 30 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 50 Zeichen
+string, max. 25 Zeichen
+string, ISO 8601
+
+baptismDate
+maritalStatus
+
+string, ISO 8601
+string, max. 20 Zeichen
+
+Hinweise / Erläuterung
+Kann angegeben werden, wenn die OPTIGEM
+Personennummer bekannt ist.
+Nachname
+Vorname
+Namenszusatz
+Geschlecht (0: Männlich, 1: Weiblich, 2: Neutral/Sonstiges)
+Anrede (Herr, Frau etc.)
+Titel (Dr. etc.)
+Briefanrede
+Geburtsdatum, formatiert nach ISO 8601. Beispiel: „2023-0130“
+Straße und Hausnummer
+Postleitzahl
+Ort / Stadt
+Land
+Veraltet, wird behandelt wie „emailPrivate“, sofern
+„emailPrivate“ nicht angegeben ist
+Private E-Mail-Adresse
+Geschäftliche E-Mail-Adresse
+Veraltet, wird behandelt wie „phonePrivate“, sofern
+„phonePrivate“ nicht angegeben ist
+Private Telefonnummer
+Geschäftliche Telefonnummer
+Private Handynummer
+Geschäftliche Handynummer
+Nationalität
+Geburtsname
+Geburtsort
+Heimatort
+Beruf
+Funktion
+Konfession
+Hochzeitsdatum, formatiert nach ISO 8601. Beispiel: „202301-30“
+Taufdatum, formatiert nach ISO 8601. Beispiel: „2023-01-30“
+Familienstand (ledig, verheiratet, geschieden, getrennt
+lebend, verwitwet etc.)
+
+{
+
+}
+
+"projectNumber": 202212,
+"participants": [
+{
+"referenceId": "R2FB48NW",
+"optigemId": 12345,
+"lastname": "Nachname",
+"firstname": "Vorname",
+"nameAffix": "Namenszusatz",
+"gender": 0,
+"personalTitle": "Herr",
+"professionalTitle": "Dr.",
+"salutation": "Lieber Herr Dr. Nachname",
+"dateOfBirth": "2014-09-28",
+"street": "Hohenbuschei-Alle 1",
+"postalCode": "44309",
+"city": "Dortmund",
+"country": "Deutschland",
+"emailPrivate": "beispiel-email@example.com",
+"emailBusiness": "beispiel-email@example.com",
+"phonePrivate": "0231.18293-0",
+"phoneBusiness": "0231.18293-0",
+"mobilePhonePrivate": "01234 56789",
+"mobilePhoneBusiness": "01234 56789",
+"birthname": "Geburtsname",
+"birthplace": "München",
+"hometown": "München",
+"profession": "Lehrer",
+"function": "Funktion",
+"denomination": "evangelisch",
+"nationality": "Deutsch",
+"weddingDate": null,
+"baptismDate": null,
+"maritalStatus": "ledig",
+"comment": "Sonstige Bemerkung",
+"subscribeToNewsletter": true,
+"custom": {
+"custom1": "Beispiel-Daten",
+// ...
+"custom14": "vegetarisch"
+},
+"pricecategory": "Standard",
+"legalGuardianReference": "5YKLGBXD",
+"legalGuardian": {
+"lastname": "Nachname",
+"firstname": "Vorname",
+"gender": 1,
+"personalTitle": "Frau",
+"salutation": "Liebe Frau Prof. Dr. Nachname",
+"dateOfBirth": "2014-09-28",
+"street": "Hohenbuschei-Alle 1",
+"postalCode": "44309",
+"city": "Dortmund",
+"emailPrivate": "beispiel-email@example.com",
+"phonePrivate": "0231.18293-0",
+"mobilePhonePrivate": "01234 56789",
+// ... S. vollständige Liste in Beschreibung von "legalGuardian" weiter oben
+}
+}
+]
+
+Beispiel volljähriger Teilnehmer
+{
+"projectNumber": 202212,
+"participants": [
+{
+"lastname": "Muster",
+"firstname": "Max",
+"gender": 0,
+"dateOfBirth": "1998-03-24",
+"street": "Hohenbuschei-Alle 1",
+"postalCode": "44309",
+"city": "Dortmund",
+"email": "max.muster@example.com",
+"phone": "0123456789",
+"subscribeToNewsletter": true,
+"custom": {
+"custom1": "ja",
+"custom8": "Zustimmung",
+"custom10": "Übernachtung in eigenem Zelt",
+"custom14": "vegetarisch"
+}
+}
+]
+}
+
+Beispiel minderjährige Teilnehmerin mit Daten der erziehungsberechtigten Person
+{
+"projectNumber": 202212,
+"participants": [
+{
+"lastname": "Muster",
+"firstname": "Mareike",
+"gender": 1,
+"dateOfBirth": "2014-09-12",
+"street": "Hohenbuschei-Alle 1",
+"postalCode": "44309",
+"city": "Dortmund",
+"comment": "Mein Kind ist laktoseintollerant",
+"custom": {
+"custom1": "ja",
+"custom8": "Zustimmung",
+"custom10": "Übernachtung in eigenem Zelt",
+"custom14": "vegetarisch"
+},
+"legalGuardian": {
+"lastname": "Muster",
+"firstname": "Erika",
+"gender": 1,
+"dateOfBirth": "1980-09-13",
+"email": "erika.muster@example.com",
+"phone": "0123456789"
+}
+}
+]
+}
+
+Beispiel Familienanmeldung
+{
+"projectNumber": 202212,
+"participants": [
+{
+"referenceId": "R2FB48NW",
+"lastname": "Muster",
+"firstname": "Manfred",
+"gender": 0,
+"dateOfBirth": "1986-03-28",
+"street": "Hohenbuschei-Alle 1",
+"postalCode": "44309",
+"city": "Dortmund",
+"email": "manfred.muster@example.com",
+"phone": "0123456789",
+"subscribeToNewsletter": true,
+"pricecategory": "Standard"
+},
+{
+"lastname": "Muster",
+"firstname": "Max",
+"gender": 0,
+"dateOfBirth": "2014-09-12",
+"street": "Hohenbuschei-Alle 1",
+"postalCode": "44309",
+"city": "Dortmund",
+"comment": "laktoseintollerant",
+"pricecategory": "Standard",
+"legalGuardianReference": "R2FB48NW"
+},
+{
+"lastname": "Muster",
+"firstname": "Mirco",
+"gender": 0,
+"dateOfBirth": "2002-07-08",
+"street": "Hohenbuschei-Alle 1",
+"postalCode": "44309",
+"city": "Dortmund",
+"pricecategory": "Erwachsenes Kind",
+"legalGuardianReference": "R2FB48NW"
+}
+]
+}
+
+

@@ -1,0 +1,452 @@
+/*
+ * OPTIGEM Web Event registration form styles.
+ *
+ * Colors come from the active theme's CSS custom properties when present
+ * (WordPress block themes expose --wp--preset--color-*), falling back to
+ * the original palette otherwise.
+ */
+.reg-form {
+    --oweb-color-base: var(--wp--preset--color--base, #ffffff);
+    --oweb-color-contrast: var(--wp--preset--color--contrast, #111111);
+    --oweb-color-accent: var(--wp--preset--color--accent-3, #478795);
+    --oweb-color-accent-soft: var(--wp--preset--color--accent-1, #CEF6DD);
+    --oweb-color-muted: var(--wp--preset--color--accent-4, #a1a1a1);
+    --oweb-color-muted-soft: var(--wp--preset--color--accent-5, #d6d6d6);
+    --oweb-color-border: var(--wp--preset--color--accent-4, #dddddd);
+    --oweb-color-error: var(--wp--preset--color--vivid-red, #d50000);
+    --oweb-color-error-soft: var(--wp--preset--color--accent-2, #fde8ec);
+    --oweb-color-success: var(--wp--preset--color--vivid-green-cyan, #2e7d32);
+    --oweb-color-success-soft: var(--wp--preset--color--light-green-cyan, #d2ffd2);
+    --oweb-color-button: var(--wp--preset--color--accent-3, #14b64a);
+    --oweb-color-button-text: var(--wp--preset--color--white, #ffffff);
+}
+
+.participant_wrapper {
+    max-width: 1000px;
+}
+
+.reg-form {
+    /* background-color: rgb(255, 255, 255); */
+    /* background-color: #478795; */
+    border-color: blue;
+}
+
+.form-control {
+    display: inline-block;
+    /* background-color: rgb(193, 193, 214);
+    color: white; */
+}
+
+.form-group {
+    display: inline-block;
+}
+
+.reg-form {
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--oweb-color-contrast);
+}
+
+.reg-form * {
+    box-sizing: border-box;
+    line-height: 1.2;
+}
+
+.form__title {
+    font-size: 2em;
+    font-weight: 600;
+}
+
+.form__flex_raw {
+    display: flex;
+    flex-direction: row;
+}
+
+.form__item_normal, .form__custom_inputs {
+    display: block;
+    flex-direction: row;
+}
+
+.form__item_grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* grid-auto-flow:row; */
+    grid-gap: 5px;
+    justify-content: left;
+    padding-bottom: 5px;
+}
+
+.form__item_grid > * {
+    align-self: end;
+}
+
+.form__item_grid_projects {
+    display: grid;
+    /* grid-template-columns: 350px 350px; */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* grid-auto-flow:column; */
+    grid-gap: 5px;
+    justify-content: center;
+}
+
+/* .form__item_grid caption { */
+.form_divider {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--oweb-color-accent);
+    margin: 20px 0 20px 0;
+    border-bottom: 3px solid var(--oweb-color-border);
+}
+
+.form__separator {
+    border-top: 1px solid var(--oweb-color-border);
+    margin: 10px 0 10px 0;
+}
+
+.form__flex_column {
+    display: flex;
+    flex-direction: column;
+}
+
+.form__custom_inputs {
+    /* border: 2px solid #14b64a; */
+    margin-top: 10px;
+}
+
+/* this aligns all children of 'form__item' to the actual size of the element */
+/* .form__item > * {
+    align-self: flex-start;
+} */
+
+.form__label {
+    font-weight: 400;
+    padding: 5px 0; /* top-bottom and left-right */
+}
+
+.form__legend {
+    font-weight: 900;
+    padding: 5px 0; /* top-bottom and left-right */
+}
+
+/* input[type=text], select {
+} */
+
+.form__input {
+    /* make the design consistent over all web browsers */
+    -webkit-appearance: none;
+
+    width: 100%;
+    max-width: 525px;
+
+    /* Fix for Safari/iOS date fields */
+    min-height: calc(0.9em + (0.8em * 2) + 0.6em) !important;
+    height: auto;
+
+    padding: 0.8em;
+    font-size: 0.9em;
+    font-family: inherit;
+    color: var(--oweb-color-contrast);
+
+    outline: none;
+    border: 1px solid var(--oweb-color-accent-soft);
+    border-radius: 4px;
+    background: var(--oweb-color-base);
+    transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.form__select {
+    -webkit-appearance: auto;
+}
+
+.form__input:required {
+    /* border-color: rgb(0, 0, 0); */
+    /* background: #fff8f8; */
+}
+
+.form_date_wrapper {
+    padding-top: 0.8em;
+    font-size: 0.9em;
+    font-family: inherit;
+    /* border: 1px solid #dddddd; */
+    /* background: #f9f9f9; */
+    outline: none;
+    color: var(--oweb-color-contrast);
+}
+
+select {
+    color: var(--oweb-color-contrast);
+    -webkit-appearance: none;
+}
+
+[type="date"] {
+    color: var(--oweb-color-contrast);
+    -webkit-appearance: none;
+}
+
+[type="checkbox"] {
+    position: relative;
+    left: 15px;
+    top: -4px;
+    z-index: 0;
+    -webkit-appearance: none;
+}
+
+[type="checkbox"]+label {
+    position: absolute;
+}
+
+[type="checkbox"]+label::before {
+    width: 15px;
+    height: 15px;
+    border-radius: 5px;
+    border: 2px solid var(--oweb-color-accent);
+    background-color: var(--oweb-color-base);
+    display: block;
+    content: "";
+    float: left;
+    margin-right: 5px;
+    z-index: 5;
+    position: relative;
+}
+
+[type="checkbox"]:checked+label::before {
+    box-shadow: inset 0px 0px 0px 3px var(--oweb-color-base);
+    background-color: var(--oweb-color-accent);
+}
+
+.form__item_atb {
+    color: var(--oweb-color-muted);
+    -webkit-appearance: none;
+    padding-top: 10px;
+    padding-bottom: 20px;
+}
+
+.form__item_atbtext {
+    color: var(--oweb-color-muted);
+    -webkit-appearance: none;
+    padding-left: 30px;
+    padding-top: 10px;
+}
+
+#dateOfBirth.form__input {
+    max-width: 150px;
+}
+
+.form__item_radio {
+    color: var(--oweb-color-muted);
+    display: block;
+    padding-top: 10px;
+    min-height: 40px;
+}
+
+/*
+ * The invoice-recipient checkbox is a direct child of the two column
+ * form__item_grid. Span the full width so it stacks on its own row
+ * instead of sharing a column with the privacy (ATB) checkbox below it.
+ */
+.form__item_grid > .form__item_radio {
+    grid-column: 1 / -1;
+}
+
+.form__one_line {
+    max-width: 1000px;
+}
+
+.form__field {
+    border: 1px solid var(--oweb-color-accent-soft);
+    /* width: 100%; */
+    display: block;
+    max-width: 1025px;
+}
+
+.form__input:focus {
+    background: var(--oweb-color-base);
+    border-color: var(--oweb-color-accent);
+}
+
+.form__input::placeholder {
+    color: var(--oweb-color-muted);
+}
+
+.form__input--error {
+    color: var(--oweb-color-error);
+    background: var(--oweb-color-error-soft);
+    border-color: var(--oweb-color-error);
+}
+
+.form__input--error::placeholder {
+    color: var(--oweb-color-muted);
+
+}
+
+.form_container {
+    padding-top: 30px;
+}
+
+.form__error {
+    padding-top: 10px;
+    color: var(--oweb-color-error);
+    font-size: 0.9em;
+    visibility: hidden;
+}
+
+.error-msg,
+.success-msg {
+	display: none;
+	width: 100%;
+	margin: 0 0 30px 0;
+	padding: 22px 24px;
+	border-radius: 8px;
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.5;
+	text-align: center;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.error-msg {
+	color: #ffffff;
+	background-color: #d50000;
+	border: 2px solid #b00000;
+}
+
+.success-msg {
+	color: #ffffff;
+	background-color: #1a7f37;
+	border: 2px solid #14632b;
+}
+
+.form__info {
+    padding-top: 10px;
+    padding-left: 30px;
+    color: var(--oweb-color-muted);
+    font-size: 0.9em;
+}
+
+.form__input--error + .form__error {
+    visibility: visible;
+}
+
+.form__input--small {
+    max-width: 250px;
+}
+
+textarea.form__input {
+    resize: none;
+    min-height: 50px;
+}
+
+.submit-button-container {
+    justify-content: center;
+}
+
+.form__btn {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1.1em;
+    padding: 10px 16px;
+    margin: 10px 0;
+    color: var(--oweb-color-button-text);
+    background: var(--oweb-color-button);
+    border: 2px solid var(--oweb-color-button);
+    border-radius: 5px;
+
+    cursor: pointer;
+    outline: none;
+}
+
+.form__btn:active {
+    background: var(--oweb-color-accent);
+}
+
+.form__btn_add_g {
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1.1em;
+    padding: 10px 16px;
+    margin: 10px 0;
+    color: var(--oweb-color-contrast);
+    background: var(--oweb-color-muted-soft);
+    border: 2px solid var(--oweb-color-muted);
+    border-radius: 5px;
+
+    cursor: pointer;
+    outline: none;
+}
+
+.form__btn_add_g:active {
+    background: var(--oweb-color-muted);
+}
+
+/* form {
+    width: 430px;
+    height: fit-content;
+    border: 12px solid #224c30;
+    border-radius: 3mm;
+    background: rgb(97, 28, 28);
+} */
+
+.close {
+    position: relative;
+    right: 10px;
+    top: 50%;
+    transform: translate(0, -50%);
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    color: var(--oweb-color-error);
+    transition: 0.25s;
+}
+
+
+.close_wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.close:hover {
+    background: var(--oweb-color-accent-soft);
+    color: var(--oweb-color-contrast);
+}
+
+.hidden {
+    display: none;
+}
+
+/* select {
+    width: 10rem;
+    background-color: #c3f0c6;
+    border: #b2eeac 2px solid;
+}
+
+select>option {
+    background-color: #b8e1ba;
+}
+ */
+/* TESTING */
+
+/* select {
+    color: #000000;
+}
+
+select::invalid {
+    color: #ff0000;
+} */
+
+.vy-content {
+    max-width: 800px;
+    margin: auto;
+}
+
+.reg-form a {
+    color: var(--oweb-color-accent);
+}
+
+label {
+    padding-right: 5px;
+}
