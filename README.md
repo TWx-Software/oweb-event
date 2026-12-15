@@ -44,7 +44,7 @@ A real WordPress/Elementor test stack with a local mock API and Mailpit is docum
 
 Each published GitHub Release includes an installable `oweb-event-<version>.zip` and a `SHA256SUMS.txt` checksum file. Release tags must match the plugin `Version` and the WordPress `Stable tag`. Tags such as `v1.1.2-rc1` are published as prereleases.
 
-For maintainers: update the version in `oweb-event.php` and `Stable tag` in `readme.txt`, commit the release changes, then push a version tag (for example, `git tag -a v1.1.2-rc1 -m "Release v1.1.2-rc1"` followed by `git push origin v1.1.2-rc1`). The release workflow runs tests, builds the ZIP, and publishes the GitHub Release.
+For maintainers: update the version in `oweb-event.php` and `Stable tag` in `readme.txt`, commit the release changes, then push a version tag (for example, `git tag -a v1.2.0-rc1 -m "Release v1.2.0-rc1"` followed by `git push origin v1.2.0-rc1`). The release workflow runs tests, builds the ZIP, and publishes the GitHub Release.
 
 ## License
 

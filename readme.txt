@@ -3,7 +3,7 @@ Contributors: twxsoftware
 Tags: event registration, events, optigem, optigem.web
 Requires at least: 6.6
 Tested up to: 7.1
-Stable tag: 1.1.2-rc1
+Stable tag: 1.2.0-rc1
 License: GPLv2 or later
 
 The OPTIGEM.Web Event Plug enables website vistors to submit registrations for one or multiple OPTIGEM.Web events/projects.
@@ -35,7 +35,7 @@ Use the versioned ZIP attached to a release. GitHub's automatically generated 'S
 
 == Changelog ==
 
-= 1.1.2-rc1 =
+= 1.2.0-rc1 =
 * Add a row-based form builder and template manager.
 * Add reusable form definitions and WordPress/file-backed template storage.
 * Add OPTIGEM API v26.2 billing and invoice-recipient support.
@@ -44,6 +44,7 @@ Use the versioned ZIP attached to a release. GitHub's automatically generated 'S
 * Add test coverage and a local WordPress/mock API development environment.
 * Add an automated GitHub release workflow for installable, versioned plugin ZIPs and SHA256 checksums.
 * Document release downloads and ZIP installation in WordPress.
+* Publish the first public release candidate.
 
 = 1.1.1-rc6 =
 * Add Google reCAPTCHA v3 protection for shortcode forms

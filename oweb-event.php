@@ -5,7 +5,7 @@
  * Description: Event registration plugin for Optigem Web Rest API by TWx Software
  * Author: Heinrich Toews (TWx Software)
  * Author URI: https://twx-software.de
- * Version: 1.1.2-rc1
+ * Version: 1.2.0-rc1
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: oweb-event-plugin
