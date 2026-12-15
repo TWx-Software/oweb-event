@@ -18,7 +18,9 @@ A WordPress plugin and standalone PHP application for collecting event registrat
 
 ## Installation and configuration
 
-Install the plugin in `wp-content/plugins/oweb-event` and activate it. Open **OPTIGEM Web Event** in the WordPress dashboard and configure the API URL, API key, client/tenant ID, and the integration used by your forms.
+Download the installable ZIP from [GitHub Releases](https://github.com/TWx-Software/oweb-event/releases), then in WordPress go to **Plugins → Add New → Upload Plugin**, select the ZIP, install it, and activate it. Use the `oweb-event-<version>.zip` release asset; GitHub's automatically generated **Source code** archives are not installable plugin packages.
+
+Open **OPTIGEM Web Event** in the WordPress dashboard and configure the API URL, API key, client/tenant ID, and the integration used by your forms.
 
 The API key is stored encrypted in WordPress options. Use fake credentials with the local mock API when developing; never commit production credentials.
 
@@ -36,7 +38,13 @@ composer test
 composer lint
 ```
 
-A real WordPress/Elementor test stack with a local mock API and Mailpit is documented in [`testing/wordpress/README.md`](testing/wordpress/README.md). It uses fake data and does not connect to OPTIGEM production.
+A real WordPress/Elementor test stack with a local mock API and Mailpit is documented in the [WordPress testing guide](https://github.com/TWx-Software/oweb-event/blob/main/testing/wordpress/README.md). It uses fake data and does not connect to OPTIGEM production.
+
+## Release packages
+
+Each published GitHub Release includes an installable `oweb-event-<version>.zip` and a `SHA256SUMS.txt` checksum file. Release tags must match the plugin `Version` and the WordPress `Stable tag`. Tags such as `v1.1.2-rc1` are published as prereleases.
+
+For maintainers: update the version in `oweb-event.php` and `Stable tag` in `readme.txt`, commit the release changes, then push a version tag (for example, `git tag -a v1.1.2-rc1 -m "Release v1.1.2-rc1"` followed by `git push origin v1.1.2-rc1`). The release workflow runs tests, builds the ZIP, and publishes the GitHub Release.
 
 ## License
 

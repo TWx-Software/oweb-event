@@ -26,9 +26,12 @@ to an OPTIGEM.Web Event by feeding the OPTIGEM.Web Event Plugin REST API.
 * [Find out more about us](https://twx-software.de)
 
 == Installation ==
-1. Upload the `oweb-event` folder to the `/wp-content/plugins/` directory
-2. Activate the OPTIGEM.Web Event plugin through the 'Plugins' menu in WordPress
-3. Configure the plugin by adding the oweb-form shortcode to your WordPress page
+1. Download the `oweb-event-<version>.zip` installable asset from [GitHub Releases](https://github.com/TWx-Software/oweb-event/releases).
+2. In WordPress, go to **Plugins > Add New > Upload Plugin**, select the ZIP, and click **Install Now**.
+3. Activate the OPTIGEM.Web Event plugin through the 'Plugins' menu.
+4. Configure the plugin and add the `[oweb-form]` shortcode to your WordPress page.
+
+Use the versioned ZIP attached to a release. GitHub's automatically generated 'Source code' archives are not installable WordPress plugin packages.
 
 == Changelog ==
 
@@ -39,6 +42,8 @@ to an OPTIGEM.Web Event by feeding the OPTIGEM.Web Event Plugin REST API.
 * Add shortcode reCAPTCHA v3 verification and configurable score threshold.
 * Improve shortcode, Elementor, and WPForms submission handling.
 * Add test coverage and a local WordPress/mock API development environment.
+* Add an automated GitHub release workflow for installable, versioned plugin ZIPs and SHA256 checksums.
+* Document release downloads and ZIP installation in WordPress.
 
 = 1.1.1-rc6 =
 * Add Google reCAPTCHA v3 protection for shortcode forms
