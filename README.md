@@ -12,7 +12,7 @@ A WordPress plugin and standalone PHP application for collecting event registrat
 
 ## Requirements
 
-- PHP 8.0 or newer.
+- PHP 8.0 or newer with the OpenSSL extension (used to encrypt stored credentials).
 - WordPress 6.6 or newer for the WordPress plugin.
 - An OPTIGEM WEB account with the Event module and API access.
 
@@ -24,7 +24,7 @@ Open **OPTIGEM Web Event** in the WordPress dashboard and configure the API URL,
 
 The API key is stored encrypted in WordPress options. Use fake credentials with the local mock API when developing; never commit production credentials.
 
-For `[oweb-form]` syntax, Elementor/WPForms setup, and examples, see the [plugin manual](docs/OPTIGEM_WEB_Event_Plugin__Manual.md). The API schema is maintained by OPTIGEM; use the [official v26.2 description](https://www.optigem.com/wp-content/uploads/2026/08/OPTIGEM-WEB-Event-API-Beschreibung-v26.2.pdf) and the [Event Module page](https://www.optigem.com/produkte/optigem-web/event-modul/).
+The [plugin manual](docs/OPTIGEM_WEB_Event_Plugin__Manual.md) covers installation, the Form Creator and template manager, `[oweb-form]` and `[oweb-form-created]` shortcodes, WPForms/Elementor configuration, reCAPTCHA v3, the field reference, standalone mode, and troubleshooting. The current rendered handbook is [`OPTIGEM_WEB_Event_Plugin__Manual_v1-2.pdf`](docs/OPTIGEM_WEB_Event_Plugin__Manual_v1-2.pdf); the older `Manual_v1-1.pdf` is retained as historical documentation. The API schema is maintained by OPTIGEM; use the [official v26.2 description](https://www.optigem.com/wp-content/uploads/2026/08/OPTIGEM-WEB-Event-API-Beschreibung-v26.2.pdf) and the [Event Module page](https://www.optigem.com/produkte/optigem-web/event-modul/).
 
 ## Standalone mode
 
@@ -42,9 +42,9 @@ A real WordPress/Elementor test stack with a local mock API and Mailpit is docum
 
 ## Release packages
 
-Each published GitHub Release includes an installable `oweb-event-<version>.zip` and a `SHA256SUMS.txt` checksum file. Release tags must match the plugin `Version` and the WordPress `Stable tag`. Tags such as `v1.1.2-rc1` are published as prereleases.
+Each published GitHub Release includes an installable `oweb-event-<version>.zip` and a `SHA256SUMS.txt` checksum file. Release tags must match the plugin `Version` and the WordPress `Stable tag`. Tags such as `v1.2.0-rc1` are published as prereleases. The current prerelease is [v1.2.0-rc1](https://github.com/TWx-Software/oweb-event/releases/tag/v1.2.0-rc1).
 
-For maintainers: update the version in `oweb-event.php` and `Stable tag` in `readme.txt`, commit the release changes, then push a version tag (for example, `git tag -a v1.2.0-rc1 -m "Release v1.2.0-rc1"` followed by `git push origin v1.2.0-rc1`). The release workflow runs tests, builds the ZIP, and publishes the GitHub Release.
+For maintainers: update the version in `oweb-event.php`, `OWEB_PLUGIN_VERSION` in `config.php`, and `Stable tag` in `readme.txt`, commit the release changes, then push a version tag (for example, `git tag -a v1.2.0-rc1 -m "Release v1.2.0-rc1"` followed by `git push origin v1.2.0-rc1`). The release workflow runs tests, builds the ZIP, and publishes the GitHub Release.
 
 ## License
 

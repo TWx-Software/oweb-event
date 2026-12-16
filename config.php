@@ -51,7 +51,7 @@ if ( ! defined( 'OWEB_DEV' ) ) {
 }
 
 if ( ! defined( 'OWEB_PLUGIN_VERSION' ) ) {
-    define( 'OWEB_PLUGIN_VERSION', '1.1.2-rc1' );
+    define( 'OWEB_PLUGIN_VERSION', '1.2.0-rc1' );
 }
 
 if ( ! defined( 'OWEB_ENC_PREFIX' ) ) {

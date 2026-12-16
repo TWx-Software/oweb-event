@@ -16,10 +16,20 @@ to an OPTIGEM.Web Event by feeding the OPTIGEM.Web Event Plugin REST API.
 * Generate a dynamic web form directly by adding a shortcode to your wordpress page.
 
 = Register one or more participants at a time or legal Gardians =
-* The plugin supports all features of the OPTIGEM.Web Event API of Version XXX.
+* The plugin supports all features of the OPTIGEM.Web Event API of Version 26.2 (and remains compatible with older Event API versions starting at 24.1 where those fields are supported).
 
-= 0 Dependencies =
-* The plugin does not require any php extensions and can work with PHP v8.0.
+= Form Builder and Templates =
+* Build forms from reusable rows in the Form Creator and publish them with the `[oweb-form-created]` shortcode.
+* Manage shipped system templates and import, export, or reuse user templates.
+
+= Google reCAPTCHA v3 (optional) =
+* Optionally protect shortcode forms with reCAPTCHA v3 and a configurable score threshold and action.
+
+= Standalone Mode =
+* Run the form renderer without WordPress using `OWEB_API_URL`, `OWEB_API_KEY`, `OWEB_CLIENT_ID`, and `OWEB_FORM_ID`.
+
+= Requirements =
+* PHP 8.0 or newer with the OpenSSL extension; no Composer runtime dependencies. HTTP requests use the WordPress HTTP API, cURL, or PHP streams.
 
 = Contact us =
 * [Get free help from us here](https://twx-software.de/help)
@@ -44,6 +54,7 @@ Use the versioned ZIP attached to a release. GitHub's automatically generated 'S
 * Add test coverage and a local WordPress/mock API development environment.
 * Add an automated GitHub release workflow for installable, versioned plugin ZIPs and SHA256 checksums.
 * Document release downloads and ZIP installation in WordPress.
+* Update the handbook and readme for Form Creator, templates, reCAPTCHA v3, standalone mode, and the 1.2.0-rc1 field reference.
 * Publish the first public release candidate.
 
 = 1.1.1-rc6 =
